@@ -4,7 +4,8 @@ class Solution {
         return nums;
         
     }
-    public void mergesort(int[] nums, int left,  int right){
+
+    public void mergesort(int[] nums, int left, int right){
         if(left>=right){
             return;
         }
@@ -12,9 +13,10 @@ class Solution {
         mergesort(nums,left,mid);
         mergesort(nums,mid+1,right);
         merge(nums,left,mid,right);
+
     }
 
-    public void merge(int[]nums, int left, int mid,int right){
+    public void merge(int[] nums, int left, int mid, int right){
         int temp[]=new int[right-left+1];
         int i=left;
         int j=mid+1;
@@ -23,26 +25,25 @@ class Solution {
         while(i<=mid && j<=right){
             if(nums[i]<=nums[j]){
                 temp[k]=nums[i];
-                 k++;i++;
-            }else{
-                temp[k]=nums[j];
-               k++;j++;
-            }
-        }
-
-            while(i<=mid){
-                temp[k]=nums[i];
                 k++;i++;
-            }
-
-            while(j<=right){
+            }else{
                 temp[k]=nums[j];
                 k++;j++;
             }
+        }
+        while(i<=mid){
+            temp[k]=nums[i];
+            k++;i++;
+        }
 
-            for(int x=0;x<temp.length;x++){
-                nums[left+x]=temp[x];
-            }
-        
+        while(j<=right){
+            temp[k]=nums[j];
+            k++;j++;
+        }
+
+        for(int x=0;x<temp.length;x++){
+            nums[left+x]=temp[x];
+
+        }
     }
 }
